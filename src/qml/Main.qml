@@ -734,6 +734,7 @@ StatefulApp.StatefulWindow {
 
     footer: Kirigami.NavigationTabBar {
         id: tabbar
+        implicitHeight: Math.round(Kirigami.Units.gridUnit * 2.5)
 
         // Make sure we take in count drawer width
         visible: root.pageStack.layers.depth <= 1 && AccountManager.hasAccounts && !root.wideMode && AccountManager.isReady
@@ -743,23 +744,45 @@ StatefulApp.StatefulWindow {
             spacing: 0
 
             Kirigami.NavigationTabButton {
+                id: homeTabButton
                 action: root.homeAction
                 display: QQC2.AbstractButton.IconOnly
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+
+                contentItem: Item {
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        source: homeTabButton.icon.name || homeTabButton.icon.source
+                        implicitWidth: homeTabButton.icon.width > 0 ? homeTabButton.icon.width : Kirigami.Units.iconSizes.smallMedium
+                        implicitHeight: homeTabButton.icon.height > 0 ? homeTabButton.icon.height : Kirigami.Units.iconSizes.smallMedium
+                        color: homeTabButton.icon.color
+                    }
+                }
             }
 
             Kirigami.NavigationTabButton {
+                id: notificationTabButton
                 action: root.notificationAction
                 display: QQC2.AbstractButton.IconOnly
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
+                contentItem: Item {
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        source: notificationTabButton.icon.name || notificationTabButton.icon.source
+                        implicitWidth: notificationTabButton.icon.width > 0 ? notificationTabButton.icon.width : Kirigami.Units.iconSizes.smallMedium
+                        implicitHeight: notificationTabButton.icon.height > 0 ? notificationTabButton.icon.height : Kirigami.Units.iconSizes.smallMedium
+                        color: notificationTabButton.icon.color
+                    }
+                }
+
                 // Notification indicator
                 Rectangle {
                     anchors {
                         top: parent.top
-                        topMargin: Kirigami.Units.mediumSpacing
+                        topMargin: Kirigami.Units.smallSpacing
                         right: parent.right
                         rightMargin: Kirigami.Units.mediumSpacing
                     }
@@ -783,17 +806,39 @@ StatefulApp.StatefulWindow {
             }
 
             Kirigami.NavigationTabButton {
+                id: exploreTabButton
                 action: root.exploreAction
                 display: QQC2.AbstractButton.IconOnly
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+
+                contentItem: Item {
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        source: exploreTabButton.icon.name || exploreTabButton.icon.source
+                        implicitWidth: exploreTabButton.icon.width > 0 ? exploreTabButton.icon.width : Kirigami.Units.iconSizes.smallMedium
+                        implicitHeight: exploreTabButton.icon.height > 0 ? exploreTabButton.icon.height : Kirigami.Units.iconSizes.smallMedium
+                        color: exploreTabButton.icon.color
+                    }
+                }
             }
 
             Kirigami.NavigationTabButton {
+                id: profileTabButton
                 action: root.profileAction
                 display: QQC2.AbstractButton.IconOnly
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+
+                contentItem: Item {
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        source: profileTabButton.icon.name || profileTabButton.icon.source
+                        implicitWidth: profileTabButton.icon.width > 0 ? profileTabButton.icon.width : Kirigami.Units.iconSizes.smallMedium
+                        implicitHeight: profileTabButton.icon.height > 0 ? profileTabButton.icon.height : Kirigami.Units.iconSizes.smallMedium
+                        color: profileTabButton.icon.color
+                    }
+                }
             }
         }
     }
