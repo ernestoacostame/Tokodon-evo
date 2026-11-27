@@ -17,10 +17,10 @@ QQC2.AbstractButton {
 
     required property var post
 
-    leftPadding: Kirigami.Units.largeSpacing
-    topPadding: Kirigami.Units.largeSpacing
-    rightPadding: Kirigami.Units.largeSpacing
-    bottomPadding: Kirigami.Units.largeSpacing
+    leftPadding: Kirigami.Units.largeSpacing * 1.5
+    topPadding: Kirigami.Units.largeSpacing * 1.5
+    rightPadding: Kirigami.Units.largeSpacing * 1.5
+    bottomPadding: Kirigami.Units.largeSpacing * 1.5
 
     onClicked: Navigation.openPost(post.postId)
 
@@ -28,16 +28,16 @@ QQC2.AbstractButton {
         Kirigami.Theme.colorSet: Kirigami.Theme.Window
         Kirigami.Theme.inherit: false
 
-        radius: Kirigami.Units.cornerRadius
+        radius: 12
         color: Kirigami.Theme.alternateBackgroundColor
         border {
-            width: root.visualFocus ? 2 : 0
-            color: root.visualFocus ? Kirigami.Theme.focusColor : 'transparent'
+            width: root.visualFocus ? 2 : 1
+            color: root.visualFocus ? Kirigami.Theme.focusColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         }
     }
 
     contentItem: ColumnLayout {
-        spacing: Kirigami.Units.smallSpacing
+        spacing: Kirigami.Units.mediumSpacing
 
         RowLayout {
             spacing: Kirigami.Units.smallSpacing

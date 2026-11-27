@@ -320,6 +320,7 @@ qt_target_qml_sources(tokodon_static
         qml/ExplorePage.qml
         qml/FollowingPage.qml
         qml/FullScreenImage.qml
+        qml/ImageViewerWindow.qml
         qml/LanguageSelector.qml
         qml/ListsPage.qml
         qml/Main.qml
@@ -351,6 +352,20 @@ qt_target_qml_sources(tokodon_static
     RESOURCES
         content/elephant.svg
         content/mastodon-logo.svg
+        content/icons/bell.svg
+        content/icons/bookmark.svg
+        content/icons/compass.svg
+        content/icons/globe.svg
+        content/icons/heart.svg
+        content/icons/home.svg
+        content/icons/list.svg
+        content/icons/message.svg
+        content/icons/more.svg
+        content/icons/repeat.svg
+        content/icons/server.svg
+        content/icons/sliders.svg
+        content/icons/user-switch.svg
+        content/icons/users.svg
         ../org.kde.tokodon.svg
 )
 

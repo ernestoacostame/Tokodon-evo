@@ -22,6 +22,8 @@ QQC2.Dialog {
 
     implicitHeight: Kirigami.Units.gridUnit * 30
     implicitWidth: Kirigami.Units.gridUnit * 40
+    width: parent ? Math.min(implicitWidth, parent.width - Kirigami.Units.largeSpacing * 2) : implicitWidth
+    height: parent ? Math.min(implicitHeight, parent.height - Kirigami.Units.largeSpacing * 2) : implicitHeight
 
     padding: Kirigami.Units.largeSpacing
     bottomPadding: 0

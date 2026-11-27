@@ -22,6 +22,34 @@ QQC2.ToolButton {
 
     display: QQC2.AbstractButton.IconOnly
     activeFocusOnTab: interactable
+    hoverEnabled: true
+
+    topPadding: Kirigami.Units.smallSpacing + 2
+    bottomPadding: Kirigami.Units.smallSpacing + 2
+    leftPadding: Kirigami.Units.largeSpacing
+    rightPadding: Kirigami.Units.largeSpacing
+
+    background: Rectangle {
+        radius: height / 2
+        color: {
+            if (control.down) {
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12);
+            }
+            if (control.hovered || (control.interactable && control.activeFocus)) {
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.07);
+            }
+            if (control.interacted && control.interactionColor.a > 0) {
+                return Qt.rgba(control.interactionColor.r, control.interactionColor.g, control.interactionColor.b, 0.12);
+            }
+            return "transparent";
+        }
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Kirigami.Units.shortDuration
+            }
+        }
+    }
 
     QQC2.ToolTip.text: control.tooltip
     QQC2.ToolTip.visible: hovered && QQC2.ToolTip.text !== ""

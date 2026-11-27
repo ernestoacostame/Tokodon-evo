@@ -31,17 +31,17 @@ Rectangle {
     layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
     layer.effect: RoundedEffect {}
 
-    TapHandler {
-        acceptedButtons: Qt.LeftButton
-        gesturePolicy: TapHandler.WithinBounds
-        onTapped: root.clicked()
-    }
-
-    TapHandler {
-        acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.Stylus | PointerDevice.TouchPad
-        exclusiveSignals: TapHandler.SingleTap | TapHandler.DoubleTap
-        onTapped: root.contextMenuRequested()
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        cursorShape: Qt.PointingHandCursor
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                root.contextMenuRequested();
+            } else {
+                root.clicked();
+            }
+        }
     }
 
     TapHandler {

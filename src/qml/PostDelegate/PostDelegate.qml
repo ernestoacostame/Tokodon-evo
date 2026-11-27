@@ -87,16 +87,19 @@ QQC2.ItemDelegate {
 
     readonly property bool isSelf: AccountManager.selectedAccount.identity === root.authorIdentity
     readonly property real threadMargin: Kirigami.Units.largeSpacing * 4
+    readonly property real maxCardWidth: Kirigami.Units.gridUnit * 44
+    readonly property real cardPadding: Kirigami.Units.largeSpacing * 2.5
+    readonly property real horizontalInset: Math.max(Kirigami.Units.largeSpacing, (root.width - root.maxCardWidth) / 2)
 
-    topPadding: Kirigami.Units.largeSpacing * 2
+    topPadding: Kirigami.Units.largeSpacing * 2.5
     bottomPadding: Kirigami.Units.largeSpacing * 2
-    leftPadding: Kirigami.Units.largeSpacing * 2
-    rightPadding: Kirigami.Units.largeSpacing * 2
+    leftPadding: root.horizontalInset + root.cardPadding
+    rightPadding: root.horizontalInset + root.cardPadding
 
-    topInset: Kirigami.Units.smallSpacing
-    leftInset: Kirigami.Units.largeSpacing
-    rightInset: Kirigami.Units.largeSpacing
-    bottomInset: Kirigami.Units.smallSpacing
+    topInset: Kirigami.Units.mediumSpacing
+    leftInset: root.horizontalInset
+    rightInset: root.horizontalInset
+    bottomInset: Kirigami.Units.mediumSpacing
 
     highlighted: false
     hoverEnabled: false
@@ -120,10 +123,12 @@ QQC2.ItemDelegate {
     }
 
     background: Rectangle {
-        color: root.selected ? Kirigami.Theme.alternateBackgroundColor : Kirigami.Theme.backgroundColor
-        radius: 8
+        color: root.selected
+            ? Kirigami.Theme.alternateBackgroundColor
+            : Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.025))
+        radius: 16
         border.width: 1
-        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.10)
     }
 
     onReleased: {
@@ -351,7 +356,7 @@ QQC2.ItemDelegate {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: 8
+                    radius: 12
                     color: "transparent"
                     clip: true
 
@@ -399,21 +404,23 @@ QQC2.ItemDelegate {
             id: buttonLayout
 
             readonly property bool shouldExpand: !(root.QQC2.ApplicationWindow.window as Main)?.wideMode ?? false
-            readonly property real buttonPadding: shouldExpand ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing
+            readonly property real buttonPadding: shouldExpand ? Kirigami.Units.mediumSpacing : Kirigami.Units.smallSpacing + 2
+            readonly property real buttonHorizontalPadding: buttonPadding + Kirigami.Units.smallSpacing
 
             visible: root.showInteractionButton
             Layout.fillWidth: true
-            spacing: shouldExpand ? 0 : Kirigami.Units.gridUnit
+            Layout.topMargin: Kirigami.Units.smallSpacing
+            spacing: shouldExpand ? 0 : Kirigami.Units.largeSpacing
 
             InteractionButton {
                 topPadding: buttonLayout.buttonPadding
                 bottomPadding: buttonLayout.buttonPadding
-                rightPadding: buttonLayout.buttonPadding
-                leftPadding: buttonLayout.buttonPadding
+                rightPadding: buttonLayout.buttonHorizontalPadding
+                leftPadding: buttonLayout.buttonHorizontalPadding
 
                 interacted: root.repliesCount > 0
-                iconName: "view-conversation-balloon-symbolic"
-                interactedIconName: "view-conversation-balloon-symbolic"
+                iconName: "qrc:/content/icons/message.svg"
+                interactedIconName: "qrc:/content/icons/message.svg"
 
                 tooltip: i18nc("Reply to a post", "Reply")
                 text: root.repliesCount
@@ -430,16 +437,16 @@ QQC2.ItemDelegate {
 
                 topPadding: buttonLayout.buttonPadding
                 bottomPadding: buttonLayout.buttonPadding
-                leftPadding: buttonLayout.buttonPadding
-                rightPadding: buttonLayout.buttonPadding
+                leftPadding: buttonLayout.buttonHorizontalPadding
+                rightPadding: buttonLayout.buttonHorizontalPadding
 
                 interacted: root.reblogged
                 interactionColor: "#63c605"
 
                 enabled: root.visibility !== Post.Direct && (root.visibility !== Post.Private || root.isSelf)
 
-                iconName: 'boost'
-                interactedIconName: 'boost-boosted'
+                iconName: 'qrc:/content/icons/repeat.svg'
+                interactedIconName: 'qrc:/content/icons/repeat.svg'
 
                 text: Config.showPostStats && !root.selected ? root.reblogsCount : ''
                 tooltip: {
@@ -492,14 +499,14 @@ QQC2.ItemDelegate {
             InteractionButton {
                 topPadding: buttonLayout.buttonPadding
                 bottomPadding: buttonLayout.buttonPadding
-                leftPadding: buttonLayout.buttonPadding
-                rightPadding: buttonLayout.buttonPadding
+                leftPadding: buttonLayout.buttonHorizontalPadding
+                rightPadding: buttonLayout.buttonHorizontalPadding
 
                 interacted: root.favourited
                 interactionColor: "#fa8865"
 
-                iconName: 'favorite'
-                interactedIconName: 'favorite-favorited'
+                iconName: 'qrc:/content/icons/heart.svg'
+                interactedIconName: 'qrc:/content/icons/heart.svg'
 
                 text: Config.showPostStats && !root.selected ? root.favouritesCount : ''
                 tooltip: i18nc("Favorite a post", "Favorite")
@@ -515,14 +522,14 @@ QQC2.ItemDelegate {
             InteractionButton {
                 topPadding: buttonLayout.buttonPadding
                 bottomPadding: buttonLayout.buttonPadding
-                leftPadding: buttonLayout.buttonPadding
-                rightPadding: buttonLayout.buttonPadding
+                leftPadding: buttonLayout.buttonHorizontalPadding
+                rightPadding: buttonLayout.buttonHorizontalPadding
 
                 interacted: root.bookmarked
                 interactionColor: "#1b89f3"
 
-                iconName: 'bookmark-new'
-                interactedIconName: 'bookmarks-bookmarked'
+                iconName: 'qrc:/content/icons/bookmark.svg'
+                interactedIconName: 'qrc:/content/icons/bookmark.svg'
 
                 tooltip: root.bookmarked ? i18n("Remove bookmark") : i18nc("Bookmark a post", "Bookmark")
 

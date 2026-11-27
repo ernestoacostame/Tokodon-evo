@@ -15,7 +15,7 @@ Kirigami.FlexColumn {
 
     default property alias content: inner.children
 
-    spacing: Kirigami.Units.largeSpacing
+    spacing: Kirigami.Units.largeSpacing * 1.5
 
     padding: 0
     maximumWidth: Kirigami.Units.gridUnit * 40
@@ -64,7 +64,7 @@ Kirigami.FlexColumn {
             id: inner
             Layout.fillWidth: true
 
-            spacing: Kirigami.Units.largeSpacing
+            spacing: Kirigami.Units.largeSpacing * 1.5
         }
     }
 }

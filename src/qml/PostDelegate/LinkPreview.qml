@@ -39,7 +39,7 @@ Item {
 
             activeFocusOnTab: true
             hoverEnabled: true
-            padding: Kirigami.Units.largeSpacing
+            padding: Kirigami.Units.largeSpacing * 1.5
 
             function openLink(): void {
                 Qt.openUrlExternally(root.card.url);
@@ -67,14 +67,16 @@ Item {
 
                 color: Kirigami.Theme.alternateBackgroundColor
                 corners {
-                    topLeftRadius: Kirigami.Units.cornerRadius
-                    topRightRadius: Kirigami.Units.cornerRadius
-                    bottomLeftRadius: root.hasAuthorship ? 0 : Kirigami.Units.cornerRadius
-                    bottomRightRadius: root.hasAuthorship ? 0 : Kirigami.Units.cornerRadius
+                    topLeftRadius: 12
+                    topRightRadius: 12
+                    bottomLeftRadius: root.hasAuthorship ? 0 : 12
+                    bottomRightRadius: root.hasAuthorship ? 0 : 12
                 }
                 border {
-                    width: topControl.visualFocus || topControl.hovered ? 2 : 0
-                    color: topControl.visualFocus || topControl.hovered ? Kirigami.Theme.focusColor : 'transparent'
+                    width: topControl.visualFocus || topControl.hovered ? 2 : 1
+                    color: topControl.visualFocus || topControl.hovered
+                        ? Kirigami.Theme.focusColor
+                        : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                 }
             }
 
@@ -101,7 +103,7 @@ Item {
                     source: root.card ? root.card.image : ''
                 }
                 ColumnLayout {
-                    spacing: 0
+                    spacing: Kirigami.Units.smallSpacing
 
                     Layout.fillWidth: true
                     Layout.margins: Kirigami.Units.smallSpacing
@@ -179,12 +181,14 @@ Item {
 
                 color: Qt.darker(Kirigami.Theme.backgroundColor, 1.1)
                 corners {
-                    bottomLeftRadius: Kirigami.Units.cornerRadius
-                    bottomRightRadius: Kirigami.Units.cornerRadius
+                    bottomLeftRadius: 12
+                    bottomRightRadius: 12
                 }
                 border {
-                    width: authorControl.visualFocus || authorControl.hovered ? 2 : 0
-                    color: authorControl.visualFocus || authorControl.hovered ? Kirigami.Theme.focusColor : 'transparent'
+                    width: authorControl.visualFocus || authorControl.hovered ? 2 : 1
+                    color: authorControl.visualFocus || authorControl.hovered
+                        ? Kirigami.Theme.focusColor
+                        : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                 }
             }
 

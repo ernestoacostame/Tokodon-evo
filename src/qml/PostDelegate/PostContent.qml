@@ -46,6 +46,8 @@ Item {
         text: TextHandler.fixBidirectionality(root.content, Config.defaultFont)
         textFormat: TextEdit.RichText
         wrapMode: TextEdit.Wrap
+        lineHeight: 1.32
+        lineHeightMode: Text.ProportionalHeight
         color: root.secondary ? Kirigami.Theme.disabledTextColor : Kirigami.Theme.textColor
 
         onHoveredLinkChanged: if (hoveredLink.length > 0) {

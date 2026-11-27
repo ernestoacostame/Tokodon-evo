@@ -33,6 +33,12 @@ Kirigami.ScrollablePage {
 
     Keys.onPressed: event => listview.handleKeyEvent(event)
 
+    Component.onCompleted: {
+        if (contentItem && contentItem.background) {
+            contentItem.background.visible = false;
+        }
+    }
+
     title: {
         // Show the account name if the drawer is not open, so there's no way to tell which account you're on.
         if (model.name === "home" && !applicationWindow().globalDrawer.drawerOpen) {

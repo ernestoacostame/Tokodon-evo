@@ -27,7 +27,7 @@ Kirigami.OverlayDrawer {
     z: modal ? Math.round(position * 10000000) : 100
     collapsible: !modal
     collapsed: isCollapsed
-    collapsedSize: Kirigami.Units.gridUnit * 2.2
+    collapsedSize: Kirigami.Units.gridUnit * 3.1
     preferredSize: Kirigami.Units.gridUnit * 14
     width: collapsed ? collapsedSize : preferredSize
     height: parent && (edge === Qt.LeftEdge || edge === Qt.RightEdge) ? (modal ? parent.height : (parent.height - y - (QQC2.ApplicationWindow.window && QQC2.ApplicationWindow.window.footer && QQC2.ApplicationWindow.window.footer.visible ? QQC2.ApplicationWindow.window.footer.height : 0))) : implicitHeight
@@ -40,6 +40,10 @@ Kirigami.OverlayDrawer {
     }
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
     Kirigami.Theme.inherit: false
+
+    background: Rectangle {
+        color: Kirigami.Theme.backgroundColor
+    }
 
     handleClosedIcon.name: "open-menu-symbolic"
     handleOpenIcon.name: "sidebar-collapse"
@@ -80,16 +84,17 @@ Kirigami.OverlayDrawer {
 
         property int alertCount
 
-        topPadding: drawer.isCollapsed ? Kirigami.Units.mediumSpacing : Kirigami.Units.largeSpacing
-        bottomPadding: drawer.isCollapsed ? Kirigami.Units.mediumSpacing : Kirigami.Units.largeSpacing
-        leftPadding: drawer.isCollapsed ? 0 : Kirigami.Units.largeSpacing
-        rightPadding: drawer.isCollapsed ? 0 : Kirigami.Units.largeSpacing
+        topPadding: drawer.isCollapsed ? Kirigami.Units.largeSpacing : Kirigami.Units.largeSpacing
+        bottomPadding: drawer.isCollapsed ? Kirigami.Units.largeSpacing : Kirigami.Units.largeSpacing
+        leftPadding: drawer.isCollapsed ? Kirigami.Units.smallSpacing : Kirigami.Units.largeSpacing
+        rightPadding: drawer.isCollapsed ? Kirigami.Units.smallSpacing : Kirigami.Units.largeSpacing
         Layout.fillWidth: true
         activeFocusOnTab: true
 
         display: drawer.isCollapsed ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
-        icon.width: drawer.isCollapsed ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.smallMedium
-        icon.height: drawer.isCollapsed ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.smallMedium
+        icon.width: drawer.isCollapsed ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.smallMedium
+        icon.height: drawer.isCollapsed ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.smallMedium
+        icon.color: Kirigami.Theme.textColor
 
         Binding {
             target: delegate.contentItem ? delegate.contentItem.iconItem : null

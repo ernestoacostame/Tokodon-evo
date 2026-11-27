@@ -61,7 +61,7 @@ ClickableIdentityInfo {
     InteractionButton {
         id: moreButton
 
-        iconName: 'overflow-menu'
+        iconName: 'qrc:/content/icons/more.svg'
         tooltip: i18nc("Show more options", "More actions")
         down: pressed
 

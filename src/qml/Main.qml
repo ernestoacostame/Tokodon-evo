@@ -50,6 +50,7 @@ StatefulApp.StatefulWindow {
         globalToolBar {
             canContainHandles: true
             style: Kirigami.ApplicationHeaderStyle.ToolBar
+            separatorVisible: false
             showNavigationButtons: if (root.pageStack.currentIndex > 0
                 || root.pageStack.currentIndex > 0) {
                 Kirigami.ApplicationHeaderStyle.ShowBackButton
@@ -480,7 +481,7 @@ StatefulApp.StatefulWindow {
 
     Component {
         id: fullScreenImage
-        FullScreenImage {}
+        ImageViewerWindow {}
     }
 
     function openComposer(initialText: string, visibility: var) {
@@ -506,12 +507,11 @@ StatefulApp.StatefulWindow {
         target: Navigation
 
         function onOpenFullScreenImage(attachments: var, identity: Identity, currentIndex: int): void {
-            const dialog = fullScreenImage.createObject(QQC2.Overlay.overlay, {
+            fullScreenImage.createObject(root, {
                 attachments: attachments,
                 identity: identity,
-                initialIndex: currentIndex,
+                currentIndex: currentIndex,
             });
-            dialog.open();
         }
 
         function onOpenComposer(text: string): void {
@@ -639,11 +639,13 @@ StatefulApp.StatefulWindow {
     readonly property Kirigami.Action homeAction: Kirigami.Action {
         text: i18nc("@action:button Home Timeline", "Home")
         fromQAction: root.application.action('home_timeline')
+        icon.source: "qrc:/content/icons/home.svg"
     }
     readonly property Kirigami.Action notificationAction: Kirigami.Action {
         readonly property int alertCount: AccountManager.selectedAccount ? AccountManager.selectedAccount.unreadNotificationsCount : 0
         text: i18nc("@action:button Account Notifications", "Notifications")
         fromQAction: root.application.action('notifications')
+        icon.source: "qrc:/content/icons/bell.svg"
     }
     readonly property Kirigami.Action followRequestAction: Kirigami.Action {
         readonly property int alertCount: AccountManager.selectedAccount ? AccountManager.selectedAccount.followRequestCount : 0
@@ -654,27 +656,32 @@ StatefulApp.StatefulWindow {
     readonly property Kirigami.Action localTimelineAction: Kirigami.Action {
         text: i18nc("@action:button Local timeline of posts from the account's own server", "Local")
         fromQAction: root.application.action('local_timeline')
+        icon.source: "qrc:/content/icons/users.svg"
     }
     readonly property Kirigami.Action globalTimelineAction: Kirigami.Action {
         text: i18nc("@action:button Global timeline of posts from the entire Fediverse network", "Global")
         fromQAction: root.application.action('global_timeline')
+        icon.source: "qrc:/content/icons/globe.svg"
     }
     readonly property Kirigami.Action conversationAction: Kirigami.Action {
         text: i18nc("@action:button Direct one-on-one messages between users", "Conversations")
         fromQAction: root.application.action('conversations')
+        icon.source: "qrc:/content/icons/message.svg"
     }
     readonly property Kirigami.Action favouritesAction: Kirigami.Action {
         text: i18nc("@action:button This account's favorited posts", "Favorites")
         fromQAction: root.application.action('favorites')
+        icon.source: "qrc:/content/icons/heart.svg"
     }
     readonly property Kirigami.Action bookmarksAction: Kirigami.Action {
         text: i18nc("@action:button This account's bookmarked posts", "Bookmarks")
-        icon.name: "bookmark-new-symbolic"
         fromQAction: root.application.action('bookmarks')
+        icon.source: "qrc:/content/icons/bookmark.svg"
     }
     readonly property Kirigami.Action exploreAction: Kirigami.Action {
         text: i18nc("@action:button Explore this server's trending posts, news, and more", "Explore")
         fromQAction: root.application.action('explore')
+        icon.source: "qrc:/content/icons/compass.svg"
     }
     readonly property Kirigami.Action followingAction: Kirigami.Action {
         text: i18nc("@action:button A list of this account's followed accounts", "Following")
@@ -687,10 +694,12 @@ StatefulApp.StatefulWindow {
     readonly property Kirigami.Action serverInformationAction: Kirigami.Action {
         text: AccountManager.selectedAccount ? AccountManager.selectedAccount.instanceName : ""
         fromQAction: root.application.action('server_information')
+        icon.source: "qrc:/content/icons/server.svg"
     }
     readonly property Kirigami.Action listsAction: Kirigami.Action {
         text: i18nc("@action:button This account's lists, or timelines consisting of a groups of accounts", "Lists")
         fromQAction: root.application.action('lists')
+        icon.source: "qrc:/content/icons/list.svg"
     }
     readonly property Kirigami.Action profileAction: Kirigami.Action {
         text: i18nc("@action:button This account's profile", "Profile")
@@ -704,8 +713,8 @@ StatefulApp.StatefulWindow {
     }
     readonly property Kirigami.Action accountSwitcherAction: Kirigami.Action {
         text: i18n("Switch Account")
-        icon.name: "system-switch-user"
         fromQAction: root.application.action('account_switcher')
+        icon.source: "qrc:/content/icons/user-switch.svg"
     }
 
     property ModerationToolsView moderationToolsView: ModerationToolsView {
@@ -724,6 +733,7 @@ StatefulApp.StatefulWindow {
     property Kirigami.Action configureAction: Kirigami.Action {
         text: i18nc("@action:button Open settings dialog", "Settings")
         fromQAction: root.application.action('options_configure')
+        icon.source: "qrc:/content/icons/sliders.svg"
     }
 
     property Component serverInformationPage: Qt.createComponent("org.kde.tokodon", "ServerInformationPage", Qt.Asynchronous)
