@@ -115,25 +115,32 @@ Kirigami.OverlayDrawer {
         // Notification indicator
         Rectangle {
             anchors {
-                verticalCenter: parent.verticalCenter
+                top: drawer.isCollapsed ? parent.top : undefined
+                topMargin: drawer.isCollapsed ? Kirigami.Units.smallSpacing : 0
+                verticalCenter: drawer.isCollapsed ? undefined : parent.verticalCenter
                 right: parent.right
-                rightMargin: Kirigami.Units.largeSpacing
+                rightMargin: drawer.isCollapsed ? Kirigami.Units.smallSpacing + 2 : Kirigami.Units.largeSpacing
             }
 
             color: Kirigami.Theme.highlightColor
+            border.width: drawer.isCollapsed ? 1.5 : 0
+            border.color: Kirigami.Theme.backgroundColor
 
-            width: 20
-            height: width
-            radius: width
+            height: drawer.isCollapsed ? 16 : 18
+            width: Math.max(height, badgeLabel.implicitWidth + (drawer.isCollapsed ? 6 : 10))
+            radius: height / 2
             visible: delegate.alertCount > 0
 
             QQC2.Label {
-                anchors {
-                    centerIn: parent
-                }
+                id: badgeLabel
+                anchors.centerIn: parent
 
-                text: delegate.alertCount
+                text: delegate.alertCount > 99 ? "99+" : delegate.alertCount
+                color: Kirigami.Theme.highlightedTextColor
+                font.pixelSize: drawer.isCollapsed ? 10 : 11
+                font.weight: Font.Bold
                 horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
             }
         }
     }
