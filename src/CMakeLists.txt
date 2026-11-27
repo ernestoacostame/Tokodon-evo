@@ -145,6 +145,8 @@ target_sources(tokodon_static
     utils/blurhashimageprovider.h
     utils/filehelper.cpp
     utils/filehelper.h
+    utils/youtubehelper.cpp
+    utils/youtubehelper.h
     utils/filetransferjob.cpp
     utils/filetransferjob.h
     utils/initialsetupflow.cpp
@@ -295,6 +297,7 @@ qt_target_qml_sources(tokodon_static
         qml/PostDelegate/InteractionButton.qml
         qml/PostDelegate/LinkMenu.qml
         qml/PostDelegate/LinkPreview.qml
+        qml/PostDelegate/YouTubeEmbed.qml
         qml/PostDelegate/MediaContainer.qml
         qml/PostDelegate/PostContent.qml
         qml/PostDelegate/PostInfoBar.qml

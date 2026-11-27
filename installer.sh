@@ -17,9 +17,10 @@ fi
 # -s: Install missing dependencies
 # -i: Install the package after build
 if makepkg -si --noconfirm; then
-    echo -e "${GREEN}Installation successful. Cleaning up temporary folders...${NC}"
-    # Force clean up of build directories and pkg
-    rm -rf build-dir build src/build pkg
+    echo -e "${GREEN}Installation successful. Cleaning up unnecessary files...${NC}"
+    # Clean up temporary build directories, pkg, symlink, and generated package archives
+    rm -rf build-dir build src/build src/tokodon pkg
+    rm -f tokodon-custom-*.pkg.tar.* *.log
     echo -e "${GREEN}Done!${NC}"
 else
     echo -e "${RED}Error: Build or installation failed.${NC}"

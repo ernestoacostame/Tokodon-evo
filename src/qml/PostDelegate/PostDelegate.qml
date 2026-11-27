@@ -87,6 +87,9 @@ QQC2.ItemDelegate {
 
     readonly property bool isSelf: AccountManager.selectedAccount.identity === root.authorIdentity
     readonly property real threadMargin: Kirigami.Units.largeSpacing * 4
+    readonly property string youtubeVideoId: (!root.filtered && !root.secondary && root.post.attachments.length === 0 && !root.post.quotedPost)
+        ? YouTubeHelper.extractVideoId(root.card && root.card.url ? root.card.url : root.content)
+        : ""
     readonly property real maxCardWidth: Kirigami.Units.gridUnit * 44
     readonly property real cardPadding: Kirigami.Units.largeSpacing * 2.5
     readonly property real horizontalInset: Math.max(Kirigami.Units.largeSpacing, (root.width - root.maxCardWidth) / 2)
@@ -382,7 +385,20 @@ QQC2.ItemDelegate {
         }
 
         Loader {
-            active: Config.showLinkPreview && card && !root.secondary && root.post.attachments.length === 0 && !root.filtered && !root.post.quotedPost
+            active: root.youtubeVideoId.length > 0
+            visible: active && postContent.visible
+
+            Layout.fillWidth: true
+
+            sourceComponent: YouTubeEmbed {
+                videoId: root.youtubeVideoId
+                title: root.card ? root.card.title : ""
+                externalUrl: (root.card && root.card.url) ? root.card.url : YouTubeHelper.watchUrl(root.youtubeVideoId)
+            }
+        }
+
+        Loader {
+            active: Config.showLinkPreview && card && !root.secondary && root.post.attachments.length === 0 && !root.filtered && !root.post.quotedPost && root.youtubeVideoId.length === 0
             visible: active && postContent.visible
 
             Layout.fillWidth: true
